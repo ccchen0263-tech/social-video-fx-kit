@@ -4,7 +4,7 @@
 Grok 有「Skills（技能）」功能，可以上傳檔案建立技能，但 xAI 官方沒有說明它能不能執行剪片需要的 Python 和 FFmpeg。比較可能的結果是：Grok 可以照這份技能幫你**寫腳本、挑特效、做剪輯提案**，實際剪片要交給 Claude 或 Hermes。
 
 ## 步驟
-1. 到 [Releases](../../../releases/latest) 下載 `social-video-fx_Grok.zip`。
+1. 下載 [social-video-fx_Grok.zip](https://github.com/ccchen0263-tech/social-video-fx-kit/raw/main/download/social-video-fx_Grok.zip)。
 2. 打開 grok.com → 找到 **Skills（技能）** → 建立新技能 → 上傳 zip。
    - 如果它不收 zip：把 zip 解開，至少上傳 `SKILL.md`、`references/特效清單.md`、`references/特效設定.json`、`references/strategy.md` 這四個檔案。
 3. 開新對話測試：「用短影音特效剪輯技能，先跑 setup_check 看能不能剪片。」

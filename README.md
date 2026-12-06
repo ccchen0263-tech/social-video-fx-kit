@@ -7,14 +7,14 @@
 
 ## 下載
 
-到右邊的 **[Releases（下載區）](../../releases/latest)**，依你用的 AI 下載對應的 zip：
+依你用的 AI，點表格裡的連結就會直接下載對應的 zip（也可以到 [download 資料夾](download/) 找）：
 
 | 你用的 AI | 下載這個 | 能不能真的剪出影片 | 安裝說明 |
 |---|---|---|---|
-| **Claude**（claude.ai 網頁／桌面版） | `social-video-fx_Claude.zip` | ✅ 可以（已實測） | [安裝_Claude.md](docs/安裝_Claude.md) |
-| **Hermes Agent**（裝在自己電腦） | `social-video-fx_Hermes.zip` | ✅ 可以（要先裝 FFmpeg） | [安裝_Hermes.md](docs/安裝_Hermes.md) |
-| **ChatGPT** | `social-video-fx_ChatGPT.zip` | ⚠️ 不確定，請自己試 | [安裝_ChatGPT.md](docs/安裝_ChatGPT.md) |
-| **Grok** | `social-video-fx_Grok.zip` | ⚠️ 不確定，請自己試 | [安裝_Grok.md](docs/安裝_Grok.md) |
+| **Claude**（claude.ai 網頁／桌面版） | [social-video-fx_Claude.zip](https://github.com/ccchen0263-tech/social-video-fx-kit/raw/main/download/social-video-fx_Claude.zip) | ✅ 可以（已實測） | [安裝_Claude.md](docs/安裝_Claude.md) |
+| **Hermes Agent**（裝在自己電腦） | [social-video-fx_Hermes.zip](https://github.com/ccchen0263-tech/social-video-fx-kit/raw/main/download/social-video-fx_Hermes.zip) | ✅ 可以（要先裝 FFmpeg） | [安裝_Hermes.md](docs/安裝_Hermes.md) |
+| **ChatGPT** | [social-video-fx_ChatGPT.zip](https://github.com/ccchen0263-tech/social-video-fx-kit/raw/main/download/social-video-fx_ChatGPT.zip) | ⚠️ 不確定，請自己試 | [安裝_ChatGPT.md](docs/安裝_ChatGPT.md) |
+| **Grok** | [social-video-fx_Grok.zip](https://github.com/ccchen0263-tech/social-video-fx-kit/raw/main/download/social-video-fx_Grok.zip) | ⚠️ 不確定，請自己試 | [安裝_Grok.md](docs/安裝_Grok.md) |
 
 **直白說：** 剪片要靠 AI 能「執行程式＋使用 FFmpeg（免費影音處理工具）」。Claude 和 Hermes 我們實際用過可以；ChatGPT 和 Grok 的環境我們沒辦法保證，最壞的情況是它們只能幫你寫腳本、挑特效，實際剪片還是要交給 Claude 或 Hermes。歡迎試完回報。
 

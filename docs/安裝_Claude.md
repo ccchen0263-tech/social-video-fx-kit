@@ -3,7 +3,7 @@
 **能不能剪：✅ 可以。** Claude 的程式執行環境內建 FFmpeg，我們實際用它剪過三平台影片。
 
 ## 步驟
-1. 到 [Releases](../../../releases/latest) 下載 `social-video-fx_Claude.zip`（**不要解壓縮**）。
+1. 下載 [social-video-fx_Claude.zip](https://github.com/ccchen0263-tech/social-video-fx-kit/raw/main/download/social-video-fx_Claude.zip)（**不要解壓縮**）。
 2. 打開 claude.ai → 左下角頭像 → **設定（Settings）** → **功能（Capabilities）**，確認「程式碼執行與檔案建立（Code execution and file creation）」是開的。
 3. 在同一頁找到 **技能（Skills）** → **上傳技能（Upload skill）** → 選剛剛的 zip。
 4. 看到「social-video-fx」出現在清單、開關是打開的，就完成了。

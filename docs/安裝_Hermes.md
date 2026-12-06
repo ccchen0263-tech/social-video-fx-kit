@@ -3,7 +3,7 @@
 **能不能剪：✅ 可以**，但電腦要先裝好 FFmpeg。這個版本可以直接用 MiniMax API 做 AI 配音。
 
 ## 步驟（Windows）
-1. 到 [Releases](../../../releases/latest) 下載 `social-video-fx_Hermes.zip`，按右鍵 →「解壓縮全部」。
+1. 下載 [social-video-fx_Hermes.zip](https://github.com/ccchen0263-tech/social-video-fx-kit/raw/main/download/social-video-fx_Hermes.zip)，按右鍵 →「解壓縮全部」。
 2. 把解出來的 `social-video-fx` 資料夾，整個放到 Hermes 的 skills 資料夾裡（通常是 `C:\Users\你的使用者名稱\.hermes\skills\`；不確定位置的話，直接問 Hermes：「我的 skills 資料夾在哪？」）。
 3. 安裝 FFmpeg：按開始 → 搜尋「PowerShell」→ 打開，貼上下面這行按 Enter：
    ```

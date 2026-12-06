@@ -4,7 +4,7 @@
 ChatGPT 能執行 Python 程式，但它的環境有沒有 FFmpeg、有沒有字幕功能（libass）、能不能處理大影片，我們沒辦法保證。最壞的情況是它只能幫你寫腳本、挑特效、做提案，實際剪片要交給 Claude 或 Hermes。
 
 ## 步驟（用「專案 Projects」）
-1. 到 [Releases](../../../releases/latest) 下載 `social-video-fx_ChatGPT.zip`（不要解壓縮）。
+1. 下載 [social-video-fx_ChatGPT.zip](https://github.com/ccchen0263-tech/social-video-fx-kit/raw/main/download/social-video-fx_ChatGPT.zip)（不要解壓縮）。
 2. ChatGPT 左側 → **新專案（New project）**，取名「短影音剪輯」。
 3. 進專案 → **新增檔案（Add files）** → 上傳那個 zip。
 4. 專案的 **指示（Instructions）** 貼上 zip 裡 `ChatGPT_專案指示.txt` 的內容（也附在下面）。
