@@ -78,7 +78,7 @@ add("sfx", "必要", "20 種音效", len(sfx) >= 20, "咻、叮、滋滋等音�
 key = os.environ.get("MINIMAX_API_KEY") or any(
     os.path.exists(p) and "MINIMAX_API_KEY" in open(p, encoding="utf-8", errors="ignore").read()
     for p in [os.path.expanduser("~/.hermes/.env"), os.path.join(SKILL_DIR, ".env")])
-add("minimax_key", "完整", "MiniMax API 金鑰（AI 配音）", key, "自動生成旁白配音", {
+add("minimax_key", "完整", "【付費配音】MiniMax API 金鑰", key, "最像真人的 AI 旁白（可複製聲音）；和免費配音二選一即可", {
     "all": "1. 到 https://platform.minimax.io 註冊並登入（國際版）→ 2. 左側 API Keys → Create new secret key"
            "（直接網址：https://platform.minimax.io/user-center/basic-information/interface-key）→ "
            "3. 複製金鑰，設成環境變數 MINIMAX_API_KEY（Hermes：寫進 ~/.hermes/.env，一行 MINIMAX_API_KEY=你的金鑰）。"
@@ -93,8 +93,13 @@ except urllib.error.HTTPError:
     net = True
 except Exception:
     net = False
-add("network", "完整", "能連到 MiniMax 配音伺服器", net, "AI 配音要連網", {
+add("network", "完整", "【付費配音】能連到 MiniMax 伺服器", net, "付費配音要連網", {
     "all": "這個環境不能連外網（Claude／ChatGPT 雲端常見）。改用：在 minimax.io 網頁做好 mp3 上傳、或自己錄音。"})
+
+edge = importlib.util.find_spec("edge_tts") is not None
+add("edge_tts", "完整", "【免費配音】edge-tts（微軟線上語音）", edge,
+    "免費、台灣腔自然的 AI 旁白（要連網；非官方管道，可能隨時失效）；和付費配音二選一即可",
+    {"all": f"{PIP} edge-tts   （裝完跑 python scripts/free_tts.py voices 測試能不能連線）"})
 
 fw = importlib.util.find_spec("faster_whisper") is not None
 cc = importlib.util.find_spec("opencc") is not None
@@ -128,11 +133,14 @@ add("ytdlp", "選用", "yt-dlp（下載參考影片）", shutil.which("yt-dlp") 
 
 # ── 輸出 ──
 need_bad = [i for i in items if i["level"] == "必要" and not i["ok"]]
-full_bad = [i for i in items if i["level"] == "完整" and not i["ok"]]
+ok_of = {i["key"]: i["ok"] for i in items}
+voice_ok = (ok_of["minimax_key"] and ok_of["network"]) or ok_of["edge_tts"]
+full_bad = [i for i in items if i["level"] == "完整" and not i["ok"]
+            and not (voice_ok and i["key"] in ("minimax_key", "network", "edge_tts"))]
 summary = ("可以剪出完整配音＋特效的影片" if not need_bad and not full_bad else
            "可以剪特效影片，但有些功能要補裝" if not need_bad else "還不能剪片，先補裝「必要」項目")
 if "--json" in ARGS:
-    print(json.dumps(dict(os=OS_NAME, summary=summary, items=items), ensure_ascii=False, indent=1))
+    print(json.dumps(dict(os=OS_NAME, summary=summary, voice_ready=bool(voice_ok), items=items), ensure_ascii=False, indent=1))
     sys.exit(0)
 
 print(f"系統：{OS_NAME}｜Python {platform.python_version()}\n")
@@ -149,6 +157,6 @@ if todo:
     for n, i in enumerate(todo, 1):
         print(f"\n{n}. [{i['level']}] {i['name']} → 用途：{i['what']}\n   安裝：{i['install']}")
     print("\n沒裝「完整」項目時的替代做法：")
-    print("  ・沒有 AI 配音 → 自己錄音（技能會給錄音稿），或在任何配音網站做好 mp3")
+    print("  ・付費、免費配音都不能用 → 自己錄音（技能會給錄音稿）；或用電腦內建語音 free_tts.py --engine system；或在任何配音網站做好 mp3")
     print("  ・沒有自動字幕 → 給錄音稿，AI 依停頓切句")
     print("  ・沒有動態片尾卡 → 自動改用靜態片尾卡")

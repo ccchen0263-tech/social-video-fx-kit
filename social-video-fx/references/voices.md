@@ -9,3 +9,10 @@
 | （例）穩重男聲 | 醫美、知識類影片 | （待填，系統聲音可用 --system --find CEO 找） |
 
 提醒：複製真人聲音一定要本人書面同意，旁白稿先給本人看。
+
+## 免費聲音（edge-tts，`python scripts/free_tts.py voices` 可列出全部）
+| 名稱 | 特色 |
+|---|---|
+| zh-TW-HsiaoChenNeural | 女聲，明亮自然（預設） |
+| zh-TW-HsiaoYuNeural | 女聲，較年輕 |
+| zh-TW-YunJheNeural | 男聲，穩重 |

@@ -21,7 +21,7 @@ metadata:
 1. **先自己檢查**：跑 `python $S/setup_check.py --json`（`$S` 是本 skill 的 scripts 資料夾，見下方 Quick Reference）（Mac／Linux 用 python3），讀 `summary` 和每一項的 `level`、`ok`、`install`。
 2. **用一張表回報**：哪些 OK、哪些缺、缺了會少什麼功能。分三級說明：
    - 必要（沒有就剪不了）：Python、FFmpeg、FFmpeg 特效功能、字型、音效。
-   - 完整（少了某個功能）：MiniMax 金鑰與連網（AI 配音）、faster-whisper（自動字幕）、Node.js＋瀏覽器（動態片尾卡）。
+   - 完整（少了某個功能）：配音（付費 MiniMax 金鑰＋連網，或免費 edge-tts，二選一即可，看 JSON 的 `voice_ready`）、faster-whisper（自動字幕）、Node.js＋瀏覽器（動態片尾卡）。
    - 選用：yt-dlp（下載參考影片）。
 3. **一次只處理一項**，順序：必要 → 完整 → 選用。每一項：
    - 說明這是什麼、為什麼需要、大概要花多久。
@@ -31,7 +31,7 @@ metadata:
 4. **音效缺少**時跑 `python $S/setup_check.py --fix`，會自動產生，不用下載。
 5. **金鑰安全**：MiniMax 金鑰等於密碼，只存在使用者自己的環境變數或 `~/.hermes/.env`；不要寫進 SKILL.md、範例或任何要分享的檔案，也不要在回覆裡完整顯示。
 6. **替代做法**（「完整」項目裝不起來時）：
-   - 沒有 AI 配音 → 給錄音稿讓使用者自己錄（見「旁白聲音的兩種來源」B），或請使用者在任何配音網站做好 mp3。
+   - 付費、免費 AI 配音都不能用 → 給錄音稿讓使用者自己錄（見「旁白聲音的來源」B）；或電腦內建語音（free_tts.py --engine system）；或請使用者在任何配音網站做好 mp3。
    - 沒有自動字幕 → 用錄音稿＋停頓切句（`prep_own_voice.py`）。
    - 沒有動態片尾卡 → spec 不加 `cta_clip`，自動用靜態片尾卡。
    - 背景音樂一律用使用者有授權的檔案；也可在 MiniMax 網頁 Music 生成純音樂後下載。
@@ -45,7 +45,8 @@ metadata:
 | 第一次使用：檢查環境（缺什麼、怎麼裝） | `python $S/setup_check.py`（給 AI 讀用 `--json`；補音效用 `--fix`） |
 | 列出 MiniMax 自己的聲音 | `python $S/minimax_tts.py voices` |
 | 找系統聲音 | `python $S/minimax_tts.py voices --system --find CEO` |
-| 生成旁白（整篇一次） | `python $S/minimax_tts.py say --voice <voice_id> --text-file script.txt --out vo.mp3 --speed 1.15` |
+| 生成旁白（付費 MiniMax，整篇一次） | `python $S/minimax_tts.py say --voice <voice_id> --text-file script.txt --out vo.mp3 --speed 1.15` |
+| 生成旁白（免費，一行一句） | `python $S/free_tts.py say --text-file script.txt --out vo.mp3`（列聲音：`free_tts.py voices`；不用連網：`--engine system`） |
 | 旁白切句 | `python $S/split_vo.py vo.mp3 8` → 印出 `{"L1":[起,迄],…}` |
 | 使用者自己錄的旁白：清理＋切句 | `python $S/prep_own_voice.py 錄音.m4a 8 vo.mp3` |
 | 旁白為主＋1–2 段原聲重點的三平台剪輯 | `python $S/video_build.py spec_reels.json`（fb、yt 各一份 spec） |
@@ -76,9 +77,18 @@ metadata:
 spec 範例：`references/example_video_build.json`、`references/example_translate_reels.json`。
 WSL 裡用 `python3`；Windows 原生用 `python`。Windows 路徑在 WSL 是 `/mnt/c/Users/<使用者名稱>/...`。
 
-### 旁白聲音的兩種來源（開工時問一次）
-- **A. AI 配音（MiniMax）**：依下面的聲音選擇規則。
-- **B. 使用者（或店家）自己錄**：適合想要真人感、或 AI 額度不夠時。做法：
+### 旁白聲音的來源（開工時問一次；使用者沒指定就照 setup_check 的結果推薦）
+| 方式 | 花費 | 效果 | 怎麼做 |
+|---|---|---|---|
+| **A1. 付費 AI 配音（內建 MiniMax）** | 依 MiniMax 計費 | 最像真人，語氣有起伏，可複製店家本人聲音（要本人同意） | `minimax_tts.py`（要金鑰＋連網） |
+| **A2. 付費 AI 配音（其他服務）** | 依該服務 | 依服務而定（例：ElevenLabs、各家 AI 配音網站） | 使用者在網站上做好 mp3 給你，再跑 `split_vo.py` 切句 |
+| **F1. 免費 AI 配音（edge-tts）** | 免費 | 台灣腔自然、清楚，但語氣較平、不能複製聲音 | `free_tts.py say --text-file script.txt`（要裝 edge-tts＋連網；非官方管道，可能隨時失效，商用授權不明確） |
+| **F2. 免費電腦內建語音** | 免費 | 比較機械，適合內部試看、打草稿 | `free_tts.py say --engine system ...`（不用連網） |
+| **B. 自己錄音** | 免費 | 最有真人感、最有店家個性 | 見下方 B |
+- 推薦順序：要最好效果 → A1；不想花錢 → F1；F1 連不上 → B（比 F2 好聽）；只是先看剪輯節奏 → F2 暫代，定案再換。
+- 使用者說「用 AI 的聲音、選比較適合的」：先列 2–3 個候選（MiniMax 用 `voices`，edge 用 `free_tts.py voices`），各生成同一句試聽，讓使用者選，再記到 `references/voices.md`。
+- free_tts.py 一行一句、自動留 1.5 秒空白，並直接印出 `vo_lines` 時間，可以不必再跑 split_vo.py。
+- **B. 使用者（或店家）自己錄**：適合想要真人感、或不想用 AI 聲音時。做法：
   1. 交出「錄音稿.txt」：旁白 L1–L8 每句一行、標號，每句 8–20 字，寫給人念的口語（不要括號、英文縮寫）。
   2. 錄音提醒：安靜房間、關冷氣風扇；手機嘴巴距離約 15–20 公分；用手機錄音或 Windows「錄音機」；**每句之間停 2 秒**；念錯就停 2 秒、整句重念（剪輯時取後一次）；整篇錄成一個檔。
   3. 收到檔案後跑 `prep_own_voice.py`：去雜音、標準化音量、依停頓切成 L1–L8；再跑 `transcribe.py vo.mp3 --script 錄音稿.txt`，用 Whisper 對時間、用錄音稿的正確文字當字幕（念錯、漏念的句子它會列出來）。
@@ -102,7 +112,7 @@ WSL 裡用 `python3`；Windows 原生用 `python`。Windows 路徑在 WSL 是 `/
    - 旁白 L1–L8，每秒 5–6 字，明亮有起伏，至少一句「值得轉傳」的話。
    - 原聲重點 O1、O2：**只挑 1–2 段**（YouTube 最多 3 段），每段 2–5 秒，切在句子完整處。旁白要把內容講完整，不依賴片中人物解說。
    - 每段配哪些畫面、哪個重點字。
-4. **配音**：AI 配音→整篇旁白一次生成，句子間插 `<#1.5#>`，再用 `split_vo.py` 切句；自己錄→給「錄音稿.txt」，收到錄音後跑 `prep_own_voice.py`。結果都填進 spec 的 `vo_lines`。
+4. **配音**：付費 MiniMax→整篇旁白一次生成，句子間插 `<#1.5#>`，再用 `split_vo.py` 切句；免費→`free_tts.py`（直接給 vo_lines）；其他網站的 mp3→`split_vo.py`；自己錄→給「錄音稿.txt」，收到錄音後跑 `prep_own_voice.py`。結果都填進 spec 的 `vo_lines`。
 5. **背景音樂**：用使用者提供或客戶授權的音樂。MiniMax 網頁的 Music 也可以做（Instrumental，風格例：warm upbeat acoustic guitar, light piano, traditional Chinese plucked strings, 100 BPM, no vocals），但要由使用者在網頁上操作，或確認她的 API 額度包含音樂。
 6. **剪輯**：每個平台一份 spec，跑 `video_build.py`。外語節目改跑 `translate_reels.py`。想要動態片尾時先跑 `make_endcard.py`，spec 加 `cta_clip`（失敗就用原本靜態字卡，不影響交件）。YouTube 版的 .srt 可直接用 `transcribe.py` 產生的檔。
 7. **檢查**（見 Verification），有問題改 spec 重跑。
