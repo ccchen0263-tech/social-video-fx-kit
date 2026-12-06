@@ -13,7 +13,7 @@ HYPERFRAMES_BROWSER_PATH 指向 chrome.exe 或執行 `npx hyperframes browser en
 """
 import argparse, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import SKILL_DIR
+from common import SKILL_DIR, text_em
 
 SIZES = {"reels": (1080, 1920), "fb": (1080, 1350), "yt": (1920, 1080)}
 p = argparse.ArgumentParser()
@@ -47,6 +47,17 @@ for name in (SIZES if a.which == "all" else [a.which]):
                 ADDR1=a.addr1, ADDR2=a.addr2, STAMP=a.stamp, BG=a.bg, ACCENT=a.accent)
     for k, v in vals.items():
         html = html.replace("{{" + k + "}}", str(v))
+    # 文字太長時自動縮小，避免不同長寬版面超出畫面（寬度上限 86%）
+    U, maxw = vals["U"], W * 0.86
+    def k_of(text, size_u, spacing_u=0.0, extra_u=0.0):
+        need = text_em(text) * size_u * U + len(text) * spacing_u * U + extra_u * U
+        return min(1.0, maxw / need) if need > 0 else 1.0
+    kb = k_of(a.brand, 2, 0.12, 1.3 if a.stamp else 0)
+    ke = k_of(a.en, 0.5, 0.14); ka = k_of(a.area, 0.8); kd = min(k_of(a.addr1, 0.5), k_of(a.addr2, 0.5))
+    fit_css = (f"<style>#brand{{font-size:calc(var(--u)*{2*kb:.3f})}}"
+               f"#en{{font-size:calc(var(--u)*{0.5*ke:.3f})}}#area{{font-size:calc(var(--u)*{0.8*ka:.3f})}}"
+               f".ad{{font-size:calc(var(--u)*{0.5*kd:.3f})}}</style>")
+    html = html.replace("</style>", "</style>" + fit_css, 1)
     open(os.path.join(proj, "index.html"), "w", encoding="utf-8").write(html)
     out = os.path.abspath(os.path.join(a.out, f"endcard_{name}.mp4"))
     r = subprocess.run([npx, "--yes", "hyperframes@0.9", "render", "-o", out, "--quiet"], cwd=proj)

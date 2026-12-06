@@ -18,7 +18,7 @@ DEMO = {
  "red_box": dict(box=[300, 700, 480, 380], text="重點在這"), "circle": dict(box=[330, 720, 420, 360]),
  "arrow": dict(x=560, y=900, angle=60, text="看這裡"), "callout": dict(x=520, y=1000, text="手工現做"),
  "pin": dict(x=360, y=900, text="老街"), "tag": dict(x=540, y=1500, text="產地直送"),
- "steps": dict(items=["翻過來", "找血管", "看顏色"], x=110, y=700), "checklist": dict(items=["有血管", "色澤均勻", "不黏牙"], x=110, y=700),
+ "steps": dict(items=["選食材", "慢火燉", "現點現做"], x=110, y=700), "checklist": dict(items=["新鮮", "手工", "現做"], x=110, y=700),
  "quote": dict(text="好食材自己會說話", by="主廚", y=1250), "counter": dict(to=680, prefix="$", text="一片售價", x=540, y=900),
  "progress": dict(pct=85, text="熟成度", x=540, y=1500), "compare": dict(items=[["養殖", 45], ["野生", 92]], x=130, y=820),
  "checklist_": {}, "lines": {}, "speedlines": {}, "lower_third": dict(text="王主廚", sub="你的店名"),

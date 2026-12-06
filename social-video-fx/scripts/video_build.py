@@ -18,7 +18,7 @@
 # 特效代號：python scripts/fx_library.py list   或 references/特效清單.md
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ENC, run_ffmpeg, write_ass, subtitles_filter, SKILL_DIR
+from common import ENC, run_ffmpeg, write_ass, subtitles_filter, SKILL_DIR, fit_fs
 import fx_library as F
 
 S = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -181,21 +181,25 @@ fc.append(f"[ca]{''.join(vos)}[bgm]amix=inputs={len(vos)+2}:duration=first:dropo
 # 4) 字幕、標題、重點字、標註、片尾（ASS）
 ev = []; be = total-2.5 if has_cta else total; t1, t2 = S["title"]
 (bx, by, bf), (sx, sy, sf) = L["big"], L["small"]
+MAXW = int(W * 0.88)   # 文字最寬只到畫面 88%，避免不同長寬版面超出邊框
+bf = min(fit_fs(t1, bf, MAXW / 1.2), fit_fs(t2, bf, MAXW / 1.2))   # 開場會放大到 120%
+sf = fit_fs(t1 + t2, sf, MAXW)
 ev.append((0, 1.6, "Title", f"{{\\an5\\pos({bx},{by})\\fs{bf}\\fscx120\\fscy120\\t(0,200,\\fscx100\\fscy100)}}{t1}\\N{{\\c&H0035C8FF&}}{t2}"))
 ev.append((1.6, L["title_end"] or be, "Title", f"{{\\an5\\pos({sx},{sy})\\fs{sf}}}{t1}{{\\c&H0035C8FF&}}{t2}"))
 if L["burn"]:
-    ev += [(a, b, st, f"{{\\an8\\pos({W//2},{L['sub_y']})}}{tx}") for a, b, st, tx in subs]
+    ev += [(a, b, st, f"{{\\an8\\pos({W//2},{L['sub_y']})\\fs{fit_fs(tx, L['sub_fs'], MAXW)}}}{tx}") for a, b, st, tx in subs]
 for a, b, kw in keys:
     x, y = kmap(kw["x"], kw["y"]); ks = L["ks"]
     st = {"Stamp": "stamp", "Key": "gold", "KeyW": "white"}.get(kw["style"], kw["style"])
-    ev += F.text_event(kw["fx"], st, kw["text"], a, b, x, y, ks, fs=int(kw.get("fs", 130) * ks), rot=kw.get("rot", 0))
+    room = 2 * min(x, W - x) * 0.94   # 重點字以 x 為中心，左右都不能出框
+    ev += F.text_event(kw["fx"], st, kw["text"], a, b, x, y, ks, fs=fit_fs(kw["text"], int(kw.get("fs", 130) * ks), room), rot=kw.get("rot", 0))
 ctx = dict(W=W, H=H, ks=L["ks"], mp=kmap)
 for a, b, aid, p in annos:
     ev += F.anno_events(aid, a, b, p, ctx)
 if has_cta and not S.get("cta_clip"):
     y0, c = L["cta_y"], W//2; cl = S["cta"]
     for dy, fs, txt in [(0,190,cl[0]),(160,52,cl[1]),(290,76,"{\\c&H0035C8FF&}"+cl[2]),(400,52,cl[3]),(475,52,cl[4])]:
-        ev.append((be, total, "C", f"{{\\an5\\pos({c},{y0+dy})\\fs{fs}}}{txt}"))
+        ev.append((be, total, "C", f"{{\\an5\\pos({c},{y0+dy})\\fs{fit_fs(txt, fs, MAXW)}}}{txt}"))
 ASS = os.path.splitext(S["out"])[0] + ".ass"
 write_ass(ASS, W, H, F.STYLE_LINES(W, H, L["sub_fs"]), ev)
 fc.append(f"[cv]{subtitles_filter(ASS)},fade=t=out:st={total-0.4:.3f}:d=0.4[v]")

@@ -49,3 +49,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     with open(path, "w", encoding="utf-8") as f:
         f.write(head + "".join(f"Dialogue: 0,{ts(a)},{ts(b)},{s},,0,0,0,,{x}\n" for a, b, s, x in events))
+
+
+def text_em(text):
+    """估算一行字的寬度（以字級為單位）：中日韓全形字 1、英數半形約 0.6。會先拿掉 ASS 標籤 {...}。"""
+    import re, unicodedata
+    t = re.sub(r"\{[^}]*\}", "", text).replace("\\N", "\n")
+    return max((sum(1.0 if unicodedata.east_asian_width(c) in "WF" else 0.6 for c in line) for line in t.split("\n")), default=0)
+
+
+def fit_fs(text, fs, maxw, spacing=0):
+    """字太長會超出畫面時，自動把字級縮小到 maxw 內（spacing＝每字額外間距，像素）。"""
+    em = text_em(text)
+    if em <= 0:
+        return int(fs)
+    n = len(text)
+    return int(max(12, min(fs, (maxw - spacing * n) / em)))
