@@ -18,6 +18,28 @@
 
 **直白說：** 剪片要靠 AI 能「執行程式＋使用 FFmpeg（免費影音處理工具）」。Claude 和 Hermes 我們實際用過可以；ChatGPT 和 Grok 的環境我們沒辦法保證，最壞的情況是它們只能幫你寫腳本、挑特效，實際剪片還是要交給 Claude 或 Hermes。歡迎試完回報。
 
+## 需要另外安裝什麼？
+
+剪片一定要有 **FFmpeg**（免費的影音處理工具）。其他工具都是選用，沒有也能剪。
+
+| 你用的 AI | FFmpeg 要自己裝嗎 |
+|---|---|
+| Claude（網頁／桌面版） | **不用**，Claude 的雲端環境已內建 |
+| Hermes（裝在自己電腦） | **要**，見下面安裝方式 |
+| ChatGPT、Grok | 沒辦法自己裝；它們的環境有就能剪，沒有就只能做提案和腳本 |
+
+**不確定有沒有裝好？** 裝好技能後跟 AI 說：「幫我跑 setup_check 檢查能不能剪片。」它會列出每一項是 [OK] 還是 [缺]，缺的話也會告訴你怎麼裝。
+
+**自己電腦安裝 FFmpeg：**
+- Windows：開始 → 搜尋「PowerShell」→ 打開，貼上 `winget install --id Gyan.FFmpeg -e` 按 Enter，裝完把 PowerShell 關掉重開。
+- Mac：先裝 Homebrew（https://brew.sh ），再在「終端機」輸入 `brew install ffmpeg`。
+
+**選用工具（想要才裝）：**
+- 自動字幕：`pip install faster-whisper opencc-python-reimplemented`
+- 下載參考影片：`pip install yt-dlp`
+- 動態片尾卡：Node.js 22 以上（https://nodejs.org ）
+- AI 配音：自己的 MiniMax API 金鑰（沒有也行，可以自己錄或用其他配音網站做 mp3）
+
 ## 裝好之後怎麼用（全部用講的）
 
 1. **給影片＋講主題**：「這支影片幫我剪成三個平台，主題是年節禮盒。」
