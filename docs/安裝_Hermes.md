@@ -12,6 +12,8 @@
    裝完把 PowerShell 關掉重開。
 4. 跟 Hermes 說：「幫我跑 social-video-fx 的 setup_check 檢查電腦。」看到 ffmpeg、字型都是 [OK] 就可以了。
 
+> 想一次裝齊配音、自動字幕、動態片尾卡：看 [完整安裝教學.md](完整安裝教學.md)，或跟 Hermes 說「幫我做 social-video-fx 的首次設定」。
+
 ## AI 配音（選用）
 - 要用 MiniMax 配音，把你的 API 金鑰寫進 `C:\Users\你的使用者名稱\.hermes\.env`，加一行 `MINIMAX_API_KEY=你的金鑰`。
 - 金鑰是你自己的，不要傳給別人，也不要放進要分享的資料夾。

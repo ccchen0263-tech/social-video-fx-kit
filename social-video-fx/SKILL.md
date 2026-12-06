@@ -16,12 +16,33 @@ metadata:
 - 使用者說「先別剪，給我提案」：照「剪前提案」一節只交提案。
 - 回覆用使用者的語言（預設繁體中文）、白話，假設使用者沒有程式背景。指令自己跑，不要貼一長串指令要使用者執行。
 
+## 首次設定（第一次使用、或換電腦／換環境時一定要做）
+目標：確認能剪出「完整配音＋特效」的影片；缺的東西一步一步帶使用者裝好。使用者沒有程式背景，每一步都要白話說明。
+1. **先自己檢查**：跑 `python $S/setup_check.py --json`（`$S` 是本 skill 的 scripts 資料夾，見下方 Quick Reference）（Mac／Linux 用 python3），讀 `summary` 和每一項的 `level`、`ok`、`install`。
+2. **用一張表回報**：哪些 OK、哪些缺、缺了會少什麼功能。分三級說明：
+   - 必要（沒有就剪不了）：Python、FFmpeg、FFmpeg 特效功能、字型、音效。
+   - 完整（少了某個功能）：MiniMax 金鑰與連網（AI 配音）、faster-whisper（自動字幕）、Node.js＋瀏覽器（動態片尾卡）。
+   - 選用：yt-dlp（下載參考影片）。
+3. **一次只處理一項**，順序：必要 → 完整 → 選用。每一項：
+   - 說明這是什麼、為什麼需要、大概要花多久。
+   - 你能直接執行指令的環境（Hermes、使用者電腦上的 AI）：先徵求使用者同意，再自己執行 `install` 欄的指令。需要使用者自己動手的（例如申請 MiniMax 金鑰、Windows 跳出的安裝確認、輸入電腦密碼），寫成編號步驟：點哪裡、看到什麼畫面算成功、失敗時截圖給你。
+   - 雲端環境（Claude、ChatGPT、Grok）不能裝系統軟體：缺「必要」項目時直接說這個環境剪不了，建議改用 Claude 或 Hermes；缺「完整」項目時改用替代做法。
+   - 裝完重跑 `setup_check.py`，確認那一項變 OK 才進下一項。
+4. **音效缺少**時跑 `python $S/setup_check.py --fix`，會自動產生，不用下載。
+5. **金鑰安全**：MiniMax 金鑰等於密碼，只存在使用者自己的環境變數或 `~/.hermes/.env`；不要寫進 SKILL.md、範例或任何要分享的檔案，也不要在回覆裡完整顯示。
+6. **替代做法**（「完整」項目裝不起來時）：
+   - 沒有 AI 配音 → 給錄音稿讓使用者自己錄（見「旁白聲音的兩種來源」B），或請使用者在任何配音網站做好 mp3。
+   - 沒有自動字幕 → 用錄音稿＋停頓切句（`prep_own_voice.py`）。
+   - 沒有動態片尾卡 → spec 不加 `cta_clip`，自動用靜態片尾卡。
+   - 背景音樂一律用使用者有授權的檔案；也可在 MiniMax 網頁 Music 生成純音樂後下載。
+7. 全部檢查完，回報「現在可以做到哪些」，再請使用者上傳第一支影片。
+
 ## Quick Reference
 所有程式在本 skill 的 `scripts/`（以下 `$S` 代表 `${HERMES_SKILL_DIR}/scripts`）。工作資料夾：每支片開一個新資料夾，素材複製進去，spec JSON 也放那裡。
 
 | 要做的事 | 指令 |
 |---|---|
-| 第一次使用：檢查電腦 | `python $S/setup_check.py` |
+| 第一次使用：檢查環境（缺什麼、怎麼裝） | `python $S/setup_check.py`（給 AI 讀用 `--json`；補音效用 `--fix`） |
 | 列出 MiniMax 自己的聲音 | `python $S/minimax_tts.py voices` |
 | 找系統聲音 | `python $S/minimax_tts.py voices --system --find CEO` |
 | 生成旁白（整篇一次） | `python $S/minimax_tts.py say --voice <voice_id> --text-file script.txt --out vo.mp3 --speed 1.15` |

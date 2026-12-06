@@ -37,7 +37,7 @@ for name in (SIZES if a.which == "all" else [a.which]):
     W, H = SIZES[name]
     proj = os.path.join(a.out, f"_endcard_{name}")
     os.makedirs(os.path.join(proj, "fonts"), exist_ok=True)
-    for f, alt in (("serif.otf", "NotoSerifCJKtc-Black.otf"), ("sans.otf", "NotoSansCJKtc-Bold.otf")):
+    for f, alt in (("serif.otf", "NotoSerifCJKTCBlack.otf"), ("sans.otf", "NotoSansCJKTCBold.otf")):
         srcf = os.path.join(HF_FONTS, f)
         if not os.path.exists(srcf):   # 精簡版套件：直接用 assets/fonts 的 OTF
             srcf = os.path.join(SKILL_DIR, "assets", "fonts", alt)
