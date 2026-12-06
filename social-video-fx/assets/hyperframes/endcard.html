@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"SerifTC";src:url("fonts/serif.otf");}
+@font-face{font-family:"SansTC";src:url("fonts/sans.otf");}
+:root{--ground:{{BG}};--ink:#fff8ec;--gold:{{ACCENT}};--u:{{U}}px;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:{{W}}px;height:{{H}}px;overflow:hidden;background:var(--ground)}
+#root{width:100%;height:100%;position:relative}
+#card{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"SansTC";color:var(--ink)}
+#brandwrap{position:relative}
+#brand{font-family:"SerifTC";font-size:calc(var(--u)*2);letter-spacing:calc(var(--u)*.12);line-height:1.1}
+#stamp{position:absolute;right:calc(var(--u)*-1.1);top:calc(var(--u)*-.6);width:calc(var(--u)*1.25);height:calc(var(--u)*1.25);border:calc(var(--u)*.06) solid var(--gold);color:var(--gold);font-family:"SerifTC";font-size:calc(var(--u)*.52);line-height:1.05;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg)}
+#en{font-size:calc(var(--u)*.5);letter-spacing:calc(var(--u)*.14);margin-top:calc(var(--u)*.25)}
+#line{width:calc(var(--u)*4);height:calc(var(--u)*.04);background:var(--gold);margin:calc(var(--u)*.35) 0}
+#area{font-family:"SerifTC";font-size:calc(var(--u)*.8);color:var(--gold);margin-bottom:calc(var(--u)*.3)}
+.ad{font-size:calc(var(--u)*.5);margin-top:calc(var(--u)*.12)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="card" class="clip" data-start="0" data-duration="{{DUR}}">
+    <div id="brandwrap"><div id="brand">{{BRAND}}</div><div id="stamp">{{STAMP}}</div></div>
+    <div id="en">{{BRAND_EN}}</div>
+    <div id="line"></div>
+    <div id="area">{{AREA}}</div>
+    <div class="ad" id="a1">{{ADDR1}}</div>
+    <div class="ad" id="a2">{{ADDR2}}</div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#brand",{opacity:0,scale:1.25,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.5,ease:"power3.out"},0)
+  .fromTo("#en",{opacity:0,y:20},{opacity:1,y:0,duration:0.35},0.35)
+  .fromTo("#line",{scaleX:0},{scaleX:1,duration:0.4,ease:"power2.out"},0.5)
+  .fromTo("#area",{opacity:0,y:30},{opacity:1,y:0,duration:0.35},0.7)
+  .fromTo([".ad"],{opacity:0,x:-40},{opacity:1,x:0,duration:0.3,stagger:0.12},0.9)
+  .fromTo("#stamp",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:0.22,ease:"back.out(2)"},1.25);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

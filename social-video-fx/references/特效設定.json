@@ -1,0 +1,51 @@
+{
+  "_說明": "每個客戶一組特效預設。剪片 spec 寫 \"preset\":\"餐廳美食\" 就套用。代號查 references/特效清單.md 或預覽網頁。想改哪個值，直接改這裡或跟 AI 說。",
+  "餐廳美食": {
+    "look": "food_warm",
+    "transitions": ["fade", "slideleft", "circleopen", "fadewhite", "smoothright", "flash"],
+    "tr_every": "sentence",
+    "moves": ["push_in", "pull_out", "pan_right", "push_settle", "pan_left"],
+    "text_styles": ["gold", "stamp", "white"],
+    "text_fx": ["pop", "stamp", "slide_r", "drop", "cascade"],
+    "vfx_all": [],
+    "auto_sfx": true,
+    "sfx_volume": 0.45,
+    "強度": "中"
+  },
+  "醫美診所": {
+    "look": "product_white",
+    "transitions": ["fade", "smoothleft", "dissolve", "circleopen"],
+    "tr_every": "sentence",
+    "moves": ["push_in", "still", "pull_out", "push_settle"],
+    "text_styles": ["white", "pink", "serif"],
+    "text_fx": ["fade", "rise", "type", "blur"],
+    "vfx_all": ["denoise"],
+    "auto_sfx": true,
+    "sfx_volume": 0.3,
+    "強度": "低（不做誇張效果、不做前後對比）"
+  },
+  "年輕活潑": {
+    "look": "hype_vivid",
+    "transitions": ["slideleft", "zoomin", "flash", "whip", "pixelize", "lines"],
+    "tr_every": "sentence",
+    "moves": ["punch_in", "snap_zoom", "pan_left", "pulse", "push_in"],
+    "text_styles": ["variety", "white", "pink"],
+    "text_fx": ["slam", "bounce", "cascade", "shake", "pop"],
+    "vfx_all": [],
+    "auto_sfx": true,
+    "sfx_volume": 0.55,
+    "強度": "高"
+  },
+  "預設": {
+    "look": "none",
+    "transitions": ["cut"],
+    "tr_every": "sentence",
+    "moves": ["push_in", "pull_out"],
+    "text_styles": ["gold", "white"],
+    "text_fx": ["pop", "stamp"],
+    "vfx_all": [],
+    "auto_sfx": false,
+    "sfx_volume": 0.45,
+    "強度": "中"
+  }
+}
